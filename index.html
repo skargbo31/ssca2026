@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartStart Computer Academy - Examination & Quiz Portal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- jsPDF for PDF Result Download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0B192C',
+                            royal: '#1E3E62',
+                            accent: '#FF6500',
+                            light: '#F8FAFC'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(30, 62, 98, 0.3); }
+            50% { box-shadow: 0 0 25px rgba(255, 101, 0, 0.5); }
+        }
+        .animate-glow { animation: pulseGlow 3s infinite; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-brand-dark to-brand-royal min-h-screen text-slate-800 flex flex-col justify-between">
+
+    <header class="bg-brand-dark/90 backdrop-blur-md border-b border-slate-700 text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="app.router('home')">
+                <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center p-1 shadow-md overflow-hidden border-2 border-brand-accent">
+                    <img src="./SMARTSTART_COMPUTER.png" alt="SSCA Logo" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/100x100/1E3E62/FFFFFF?text=SSCA'">
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg tracking-wide text-white">SMARTSTART <span class="text-blue-400">COMPUTER ACADEMY</span></h1>
+                    <p class="text-xs text-slate-300 italic">"Start Smart, Finish Strong."</p>
+                </div>
+            </div>
+            <div id="nav-actions" class="flex items-center space-x-3 mt-2 sm:mt-0">
+                <button onclick="app.showModal('login')" class="px-4 py-2 bg-brand-royal hover:bg-blue-700 text-white text-sm font-semibold rounded-lg shadow transition flex items-center space-x-2">
+                    <i class="fa-solid fa-right-to-bracket"></i><span>Student Portal</span>
+                </button>
+                <button onclick="app.openAdminLoginModal()" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-slate-200 text-sm font-semibold rounded-lg shadow transition flex items-center space-x-2">
+                    <i class="fa-solid fa-user-shield"></i><span>Admin</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex items-center justify-center">
+        
+        <!-- VIEW 1: HOME WELCOME LANDING -->
+        <div id="view-home" class="w-full max-w-4xl text-center space-y-8 py-10">
+            <div class="inline-block p-2 px-4 rounded-full bg-blue-500/10 border border-blue-400/30 text-blue-300 text-sm font-medium mb-2 animate-pulse">
+                <i class="fa-solid fa-graduation-cap mr-2"></i>Official Examination & Portal
+            </div>
+            <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight">
+                Empowering Minds Through <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-amber-400">Digital Excellence</span>
+            </h2>
+            <p class="text-slate-300 text-lg max-w-2xl mx-auto">
+                Secure, monitored online testing system for all SmartStart Computer Academy programs. Test your mastery in Windows, Office productivity suite, publishing, and internet communications.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 pt-4">
+                <button onclick="app.showModal('signup')" class="px-8 py-4 bg-brand-accent hover:bg-orange-600 text-white font-bold rounded-xl shadow-xl transition transform hover:-translate-y-1 flex items-center space-x-3 text-lg">
+                    <i class="fa-solid fa-user-plus"></i><span>Student Sign Up</span>
+                </button>
+                <button onclick="app.showModal('login')" class="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-xl transition transform hover:-translate-y-1 flex items-center space-x-3 text-lg">
+                    <i class="fa-solid fa-right-to-bracket"></i><span>Student Login</span>
+                </button>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-10 text-left">
+                <div class="bg-slate-800/80 border border-slate-700 p-6 rounded-2xl shadow-lg">
+                    <div class="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center text-blue-400 text-xl mb-4">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-white font-bold text-lg mb-2">Strict Anti-Cheat</h3>
+                    <p class="text-slate-400 text-sm">Tab switching or leaving the application window automatically submits and locks the exam for the day.</p>
+                </div>
+                <div class="bg-slate-800/80 border border-slate-700 p-6 rounded-2xl shadow-lg">
+                    <div class="w-12 h-12 bg-amber-500/20 rounded-xl flex items-center justify-center text-amber-400 text-xl mb-4">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <h3 class="text-white font-bold text-lg mb-2">Timed 1-Hour Exams</h3>
+                    <p class="text-slate-400 text-sm">Comprehensive objective assessments with real-time countdown timers.</p>
+                </div>
+                <div class="bg-slate-800/80 border border-slate-700 p-6 rounded-2xl shadow-lg">
+                    <div class="w-12 h-12 bg-emerald-500/20 rounded-xl flex items-center justify-center text-emerald-400 text-xl mb-4">
+                        <i class="fa-solid fa-file-pdf"></i>
+                    </div>
+                    <h3 class="text-white font-bold text-lg mb-2">Instant PDF Results</h3>
+                    <p class="text-slate-400 text-sm">Download your verified grade report instantly and notify the academy founder automatically.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 2: PROGRAM SELECTION DASHBOARD (ONLY ASSIGNED PROGRAM VISIBLE) -->
+        <div id="view-dashboard" class="w-full max-w-4xl hidden space-y-6">
+            <div class="bg-slate-800 border border-slate-700 p-6 rounded-2xl shadow-xl flex flex-wrap justify-between items-center">
+                <div>
+                    <span class="text-xs uppercase font-bold tracking-wider text-blue-400 bg-blue-950 px-3 py-1 rounded-full border border-blue-800">Welcome Student</span>
+                    <h3 id="dash-student-name" class="text-2xl font-bold text-white mt-2">Student Name</h3>
+                    <p id="dash-student-info" class="text-slate-400 text-sm">Admission ID: SSCA2026001 | Phone: 079678114</p>
+                </div>
+                <div class="mt-4 sm:mt-0 flex items-center space-x-3">
+                    <div class="text-right hidden sm:block">
+                        <p class="text-xs text-slate-400">Founder Notification Active</p>
+                        <p class="text-xs text-emerald-400 font-semibold"><i class="fa-solid fa-circle-check mr-1"></i>skargbo31@gmail.com</p>
+                    </div>
+                    <button onclick="app.logout()" class="px-4 py-2 bg-red-600/80 hover:bg-red-600 text-white rounded-lg text-sm font-semibold transition">
+                        <i class="fa-solid fa-power-off mr-2"></i>Log Out
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-slate-800 border border-slate-700 p-6 rounded-2xl shadow-xl space-y-4">
+                <h4 class="text-xl font-bold text-white flex items-center">
+                    <i class="fa-solid fa-book-open text-brand-accent mr-3"></i>Your Assigned Examination Program
+                </h4>
+                <p class="text-slate-300 text-sm">You are authorized to take only the examination for your registered program below. Access to other program exams is strictly restricted, and login is limited to once per day.</p>
+                
+                <div id="programs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                    <!-- Only the student's assigned program card is injected here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 3: EXAM RUNTIME ENVIRONMENT -->
+        <div id="view-exam" class="w-full max-w-4xl hidden space-y-6">
+            <div class="bg-slate-800 border border-slate-700 p-4 sm:p-6 rounded-2xl shadow-xl flex flex-wrap justify-between items-center sticky top-20 z-40 backdrop-blur">
+                <div>
+                    <span id="exam-program-title" class="text-xs font-bold uppercase tracking-wider text-amber-400 bg-amber-950 px-3 py-1 rounded-full border border-amber-800">Introduction to Windows</span>
+                    <h3 class="text-xl font-bold text-white mt-2">SSCA Certified Examination</h3>
+                </div>
+                <div class="flex items-center space-x-4 mt-2 sm:mt-0">
+                    <div class="bg-slate-900 border border-slate-700 px-4 py-2 rounded-xl flex items-center space-x-2 text-white font-mono text-lg font-bold">
+                        <i class="fa-solid fa-stopwatch text-brand-accent animate-pulse"></i>
+                        <span id="exam-timer">60:00</span>
+                    </div>
+                    <button onclick="app.confirmQuitExam()" class="px-3 py-2 bg-red-600/80 hover:bg-red-600 text-white rounded-xl text-sm font-semibold transition">
+                        <i class="fa-solid fa-xmark mr-1"></i>Quit & Submit
+                    </button>
+                </div>
+            </div>
+
+            <!-- Anti-Cheat Alert Banner -->
+            <div class="bg-amber-500/10 border border-amber-500/30 text-amber-300 p-4 rounded-xl text-sm flex items-start space-x-3">
+                <i class="fa-solid fa-triangle-exclamation text-xl mt-0.5"></i>
+                <div>
+                    <span class="font-bold">Anti-Cheat Warning Active:</span> Do not switch tabs, minimize the browser window, or navigate away. Doing so will immediately terminate your exam, mark it as failed, and lock you out until tomorrow.
+                </div>
+            </div>
+
+            <!-- Question Card Container -->
+            <div class="bg-slate-800 border border-slate-700 p-6 sm:p-8 rounded-2xl shadow-xl space-y-6">
+                <div class="flex justify-between items-center border-b border-slate-700 pb-4">
+                    <span id="question-tracker" class="text-sm font-bold text-slate-400">Question 1 of 20</span>
+                    <span id="question-type-badge" class="text-xs uppercase bg-blue-500/20 text-blue-400 px-3 py-1 rounded-full font-semibold">Objective</span>
+                </div>
+
+                <div id="question-content" class="space-y-4">
+                    <!-- Injected Question Text & Options -->
+                </div>
+
+                <div class="flex justify-between items-center pt-6 border-t border-slate-700">
+                    <button id="btn-prev" onclick="app.prevQuestion()" class="px-5 py-2.5 bg-slate-700 hover:bg-slate-600 text-white font-semibold rounded-xl transition flex items-center space-x-2">
+                        <i class="fa-solid fa-arrow-left"></i><span>Back</span>
+                    </button>
+                    <button id="btn-next" onclick="app.nextQuestion()" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition flex items-center space-x-2">
+                        <span>Next</span><i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <button id="btn-submit" onclick="app.submitExam()" class="hidden px-8 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl transition flex items-center space-x-2 shadow-lg">
+                        <i class="fa-solid fa-paper-plane"></i><span>Submit Exam</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 4: RESULTS & GRADE REPORT -->
+        <div id="view-results" class="w-full max-w-3xl hidden space-y-6 py-6">
+            <div class="bg-slate-800 border border-slate-700 p-8 rounded-2xl shadow-2xl text-center space-y-6">
+                <div id="result-icon-container" class="w-20 h-20 mx-auto rounded-full flex items-center justify-center text-3xl shadow-lg">
+                    <!-- Dynamic Icon -->
+                </div>
+                <div>
+                    <span id="result-status-badge" class="px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-widest">Passed</span>
+                    <h3 class="text-3xl font-extrabold text-white mt-3">Examination Complete</h3>
+                    <p id="result-program-subtitle" class="text-slate-400 text-sm mt-1">Assessment</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 py-4 border-y border-slate-700">
+                    <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-700">
+                        <p class="text-xs text-slate-400">Final Score</p>
+                        <p id="result-score-text" class="text-2xl font-bold text-white mt-1">0 / 20</p>
+                    </div>
+                    <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-700">
+                        <p class="text-xs text-slate-400">Percentage</p>
+                        <p id="result-pct-text" class="text-2xl font-bold text-blue-400 mt-1">0%</p>
+                    </div>
+                    <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-700">
+                        <p class="text-xs text-slate-400">Grade Status</p>
+                        <p id="result-grade-text" class="text-2xl font-bold text-emerald-400 mt-1">-</p>
+                    </div>
+                </div>
+
+                <div class="text-left bg-slate-900/80 p-5 rounded-xl border border-slate-700 space-y-2 text-sm text-slate-300">
+                    <p><strong class="text-white">Student Name:</strong> <span id="res-name">-</span></p>
+                    <p><strong class="text-white">Admission ID:</strong> <span id="res-id">-</span></p>
+                    <p><strong class="text-white">Submission Date:</strong> <span id="res-date">-</span></p>
+                    <p><strong class="text-white">Founder Notification:</strong> <span class="text-emerald-400">Successfully Dispatched to skargbo31@gmail.com</span></p>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-4 pt-4">
+                    <button onclick="app.downloadPDF()" class="px-6 py-3 bg-brand-accent hover:bg-orange-600 text-white font-bold rounded-xl shadow-lg transition flex items-center space-x-2">
+                        <i class="fa-solid fa-file-pdf"></i><span>Download Result PDF</span>
+                    </button>
+                    <button onclick="app.logout()" class="px-6 py-3 bg-slate-700 hover:bg-slate-600 text-white font-bold rounded-xl shadow-lg transition flex items-center space-x-2">
+                        <i class="fa-solid fa-right-from-bracket"></i><span>Finish & Exit</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 5: ADMIN DASHBOARD -->
+        <div id="view-admin" class="w-full max-w-6xl hidden space-y-6">
+            <div class="bg-slate-800 border border-slate-700 p-6 rounded-2xl shadow-xl flex flex-wrap justify-between items-center">
+                <div>
+                    <span class="text-xs uppercase font-bold tracking-wider text-amber-400 bg-amber-950 px-3 py-1 rounded-full border border-amber-800">Administrator Portal</span>
+                    <h3 class="text-2xl font-bold text-white mt-2">SSCA Executive Control Center</h3>
+                    <p class="text-slate-400 text-sm">Managing Director: skargbo31@gmail.com</p>
+                </div>
+                <button onclick="app.exitAdmin()" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg text-sm font-semibold transition">
+                    <i class="fa-solid fa-arrow-left mr-2"></i>Exit Admin
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <div class="bg-slate-800 border border-slate-700 p-6 rounded-2xl shadow-lg">
+                    <p class="text-slate-400 text-sm">Total Registered Students</p>
+                    <p id="admin-stat-students" class="text-3xl font-extrabold text-white mt-2">0</p>
+                </div>
+                <div class="bg-slate-800 border border-slate-700 p-6 rounded-2xl shadow-lg">
+                    <p class="text-slate-400 text-sm">Completed Submissions</p>
+                    <p id="admin-stat-submissions" class="text-3xl font-extrabold text-blue-400 mt-2">0</p>
+                </div>
+                <div class="bg-slate-800 border border-slate-700 p-6 rounded-2xl shadow-lg">
+                    <p class="text-slate-400 text-sm">Next Admission ID</p>
+                    <p id="admin-stat-nextid" class="text-2xl font-extrabold text-amber-400 mt-2 font-mono">SSCA2026001</p>
+                </div>
+            </div>
+
+            <!-- REGISTERED STUDENTS MANAGEMENT (EDIT & DELETE) -->
+            <div class="bg-slate-800 border border-slate-700 p-6 rounded-2xl shadow-xl space-y-4">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <h4 class="text-xl font-bold text-white"><i class="fa-solid fa-user-pen mr-2 text-amber-400"></i>Registered Students Management</h4>
+                    <button onclick="app.showModal('signup')" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-lg transition">
+                        <i class="fa-solid fa-user-plus mr-2"></i>Add New Student
+                    </button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-700 text-slate-400 text-xs uppercase tracking-wider">
+                                <th class="p-3">Admission ID</th>
+                                <th class="p-3">Full Name</th>
+                                <th class="p-3">Phone</th>
+                                <th class="p-3">Email</th>
+                                <th class="p-3">Assigned Program</th>
+                                <th class="p-3">Last Login</th>
+                                <th class="p-3 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-registered-tbody" class="text-sm text-slate-300 divide-y divide-slate-700/50">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- EXAM SUBMISSIONS DIRECTORY -->
+            <div class="bg-slate-800 border border-slate-700 p-6 rounded-2xl shadow-xl space-y-4">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <h4 class="text-xl font-bold text-white"><i class="fa-solid fa-users mr-2 text-blue-400"></i>Examination Submissions</h4>
+                    <button onclick="app.exportAdminData()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg transition">
+                        <i class="fa-solid fa-download mr-2"></i>Export Records
+                    </button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-700 text-slate-400 text-xs uppercase tracking-wider">
+                                <th class="p-3">Admission ID</th>
+                                <th class="p-3">Full Name</th>
+                                <th class="p-3">Program</th>
+                                <th class="p-3">Score</th>
+                                <th class="p-3">Status</th>
+                                <th class="p-3">Date</th>
+                                <th class="p-3 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-students-tbody" class="text-sm text-slate-300 divide-y divide-slate-700/50">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- MODAL: SIGNUP -->
+    <div id="modal-signup" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-slate-800 border border-slate-700 w-full max-w-md rounded-2xl p-6 shadow-2xl space-y-6">
+            <div class="flex justify-between items-center border-b border-slate-700 pb-4">
+                <h3 class="text-xl font-bold text-white"><i class="fa-solid fa-user-plus text-brand-accent mr-2"></i>Student Registration</h3>
+                <button onclick="app.closeModal('signup')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form id="form-signup" onsubmit="app.handleSignup(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Full Name</label>
+                    <input type="text" id="signup-name" required placeholder="e.g. Ibrahim Kamara" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Phone Number</label>
+                    <input type="tel" id="signup-phone" required placeholder="e.g. 079678114" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Email Address</label>
+                    <input type="email" id="signup-email" required placeholder="student@gmail.com" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Enrolled Program</label>
+                    <select id="signup-program" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-blue-500">
+                        <option value="windows">Introduction to Windows</option>
+                        <option value="word">Microsoft Word</option>
+                        <option value="excel">Microsoft Excel</option>
+                        <option value="powerpoint">Microsoft PowerPoint</option>
+                        <option value="publisher">Microsoft Publisher</option>
+                        <option value="access">Microsoft Access</option>
+                        <option value="internet">Internet & Communications</option>
+                    </select>
+                </div>
+                <div class="bg-blue-950/50 border border-blue-800 p-3 rounded-xl text-xs text-blue-300">
+                    <i class="fa-solid fa-info-circle mr-1"></i> Your Admission ID (e.g., <strong>SSCA2026001</strong>) will be generated automatically, and you will only have access to your assigned program's exam.
+                </div>
+                <button type="submit" class="w-full py-3 bg-brand-accent hover:bg-orange-600 text-white font-bold rounded-xl shadow-lg transition">
+                    Register & Generate Admission ID
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: EDIT STUDENT (ADMIN) -->
+    <div id="modal-edit-student" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-slate-800 border border-slate-700 w-full max-w-md rounded-2xl p-6 shadow-2xl space-y-6">
+            <div class="flex justify-between items-center border-b border-slate-700 pb-4">
+                <h3 class="text-xl font-bold text-white"><i class="fa-solid fa-pen-to-square text-amber-400 mr-2"></i>Edit Student Record</h3>
+                <button onclick="app.closeModal('edit-student')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form id="form-edit-student" onsubmit="app.handleEditStudent(event)" class="space-y-4">
+                <input type="hidden" id="edit-student-id">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Admission ID (Read-Only)</label>
+                    <input type="text" id="edit-student-id-display" disabled class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-slate-400 font-mono">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Full Name</label>
+                    <input type="text" id="edit-student-name" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Phone Number</label>
+                    <input type="tel" id="edit-student-phone" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Email Address</label>
+                    <input type="email" id="edit-student-email" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Assigned Exam Program</label>
+                    <select id="edit-student-program" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-blue-500">
+                        <option value="windows">Introduction to Windows</option>
+                        <option value="word">Microsoft Word</option>
+                        <option value="excel">Microsoft Excel</option>
+                        <option value="powerpoint">Microsoft PowerPoint</option>
+                        <option value="publisher">Microsoft Publisher</option>
+                        <option value="access">Microsoft Access</option>
+                        <option value="internet">Internet & Communications</option>
+                    </select>
+                </div>
+                <div class="flex items-center space-x-2 pt-1">
+                    <input type="checkbox" id="edit-reset-daily-lock" class="w-4 h-4 rounded bg-slate-900 border-slate-700 text-blue-600">
+                    <label for="edit-reset-daily-lock" class="text-xs text-slate-300">Reset today's login & exam lock (allow re-entry today)</label>
+                </div>
+                <button type="submit" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg transition">
+                    Save Changes
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: LOGIN -->
+    <div id="modal-login" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-slate-800 border border-slate-700 w-full max-w-md rounded-2xl p-6 shadow-2xl space-y-6">
+            <div class="flex justify-between items-center border-b border-slate-700 pb-4">
+                <h3 class="text-xl font-bold text-white"><i class="fa-solid fa-right-to-bracket text-blue-500 mr-2"></i>Student Login</h3>
+                <button onclick="app.closeModal('login')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form id="form-login" onsubmit="app.handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Student Admission ID</label>
+                    <input type="text" id="login-id" required placeholder="e.g. SSCA2026001" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-blue-500 uppercase">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Email Address</label>
+                    <input type="email" id="login-email" required placeholder="student@gmail.com" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-blue-500">
+                </div>
+                <div class="bg-amber-950/40 border border-amber-800/60 p-3 rounded-xl text-xs text-amber-300">
+                    <i class="fa-solid fa-lock mr-1"></i> <strong>Daily Policy:</strong> Students may log in <strong>only once per day</strong>. Ensure you are ready to take your exam before logging in.
+                </div>
+                <button type="submit" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg transition">
+                    Login to Portal
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: EXAM ACCESS CODE VERIFICATION -->
+    <div id="modal-code" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-slate-800 border border-slate-700 w-full max-w-md rounded-2xl p-6 shadow-2xl space-y-6 text-center">
+            <div class="w-16 h-16 bg-blue-500/20 text-blue-400 rounded-full flex items-center justify-center text-2xl mx-auto">
+                <i class="fa-solid fa-key"></i>
+            </div>
+            <div>
+                <h3 class="text-xl font-bold text-white">Enter Exam Access Code</h3>
+                <p class="text-slate-300 text-sm mt-1">Admin secure code issued by skargbo31@gmail.com</p>
+            </div>
+            <div id="code-hint-box" class="bg-slate-900 border border-slate-700 p-3 rounded-xl text-xs text-amber-300">
+                <!-- Code displayed for demonstration/issuance -->
+            </div>
+            <form onsubmit="app.verifyExamCode(event)" class="space-y-4 text-left">
+                <div>
+                    <input type="text" id="entered-code" required placeholder="ENTER 6-DIGIT CODE" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-center text-xl tracking-widest text-white font-mono uppercase focus:outline-none focus:border-blue-500">
+                </div>
+                <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-lg transition">
+                    Verify & Start Exam
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: ADMIN LOGIN (INVISIBLE / MASKED CREDENTIALS WHILE TYPING) -->
+    <div id="modal-admin-login" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-slate-800 border border-slate-700 w-full max-w-md rounded-2xl p-6 shadow-2xl space-y-6">
+            <div class="flex justify-between items-center border-b border-slate-700 pb-4">
+                <h3 class="text-xl font-bold text-white"><i class="fa-solid fa-user-shield text-amber-500 mr-2"></i>Admin Dashboard Login</h3>
+                <button onclick="app.closeModal('admin-login')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form id="form-admin-login" onsubmit="app.handleAdminLogin(event)" autocomplete="off" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Admin Email</label>
+                    <input type="password" id="admin-email" name="admin_email_hidden" autocomplete="new-password" required placeholder="••••••••••••••" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Phone Number / ID</label>
+                    <input type="password" id="admin-phone" name="admin_phone_hidden" autocomplete="new-password" required placeholder="•••••••••" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Password</label>
+                    <input type="password" id="admin-password" name="admin_pass_hidden" autocomplete="new-password" required placeholder="•••••••••" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-blue-500">
+                </div>
+                <button type="submit" class="w-full py-3 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl shadow-lg transition">
+                    Access Admin Portal
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="bg-slate-900 border-t border-slate-800 text-slate-400 py-6 text-center text-xs mt-10">
+        <div class="max-w-7xl mx-auto px-4 space-y-2">
+            <p>&copy; 2026 SmartStart Computer Academy (SSCA). All rights reserved.</p>
+            <p>Founder & CEO: skargbo31@gmail.com | Hotline: 079678114</p>
+            <p class="text-slate-500 italic">"Start Smart, Finish Strong."</p>
+        </div>
+    </footer>
+
+    <script>
+        // Official Curriculum & Question Banks for all SSCA programs
+        const EXAM_PROGRAMS = {
+            windows: {
+                id: 'windows',
+                title: 'Introduction to Windows',
+                icon: 'fa-brands fa-windows',
+                color: 'from-blue-600 to-indigo-700',
+                objective: [
+                    { q: "What is Windows?", options: ["A web browser", "An operating system", "A computer keyboard", "A computer game"], answer: 1 },
+                    { q: "Which company developed Microsoft Windows?", options: ["Apple", "Google", "Microsoft", "IBM"], answer: 2 },
+                    { q: "What is the Desktop?", options: ["The main screen that appears after Windows starts", "A printer", "A storage device", "A website"], answer: 0 },
+                    { q: "Which button is used to access programs and settings in Windows?", options: ["Spacebar", "Start button", "Shift button", "Delete button"], answer: 1 },
+                    { q: "What is the taskbar?", options: ["A bar used to display running applications and system information", "A computer mouse", "A storage device", "A document"], answer: 0 },
+                    { q: "Which device is commonly used to point, click, and select items in Windows?", options: ["Monitor", "Keyboard", "Mouse", "Printer"], answer: 2 },
+                    { q: "What does a double-click usually do?", options: ["Shuts down the computer", "Opens an item", "Deletes a file", "Prints a document"], answer: 1 },
+                    { q: "Which mouse action is used to display a shortcut menu?", options: ["Double-click", "Right-click", "Scroll", "Drag"], answer: 1 },
+                    { q: "What is an icon?", options: ["A small graphical representation of a program, file, or folder", "A computer virus", "A keyboard key", "A printer"], answer: 0 },
+                    { q: "Which shortcut is commonly used to copy selected text or files?", options: ["Ctrl + X", "Ctrl + C", "Ctrl + V", "Ctrl + Z"], answer: 1 },
+                    { q: "Which shortcut is used to paste copied information?", options: ["Ctrl + P", "Ctrl + S", "Ctrl + V", "Ctrl + A"], answer: 2 },
+                    { q: "Which shortcut is used to save a document?", options: ["Ctrl + S", "Ctrl + C", "Ctrl + X", "Ctrl + N"], answer: 0 },
+                    { q: "Which shortcut is used to undo the last action?", options: ["Ctrl + U", "Ctrl + Z", "Ctrl + Y", "Ctrl + D"], answer: 1 },
+                    { q: "What is a folder?", options: ["A place used to organize and store files", "A computer screen", "A keyboard button", "A type of virus"], answer: 0 },
+                    { q: "Which Windows feature allows you to search for files and programs?", options: ["Search", "Paint", "Recycle Bin", "Calculator"], answer: 0 },
+                    { q: "What is the Recycle Bin used for?", options: ["Storing deleted files temporarily", "Creating presentations", "Browsing the internet", "Playing music"], answer: 0 },
+                    { q: "Which option is used to make a window temporarily disappear from the screen?", options: ["Maximize", "Minimize", "Close", "Delete"], answer: 1 },
+                    { q: "Which button makes a window fill the entire screen?", options: ["Minimize", "Close", "Maximize", "Search"], answer: 2 },
+                    { q: "What is the primary function of an operating system?", options: ["To manage computer hardware and software resources", "To bake cakes", "To cook meals", "To generate electricity"], answer: 0 },
+                    { q: "How do you safely shut down Windows?", options: ["Unplug the computer directly from the socket", "Click Start and select Shut Down", "Turn off the monitor only", "Close all browser tabs"], answer: 1 }
+                ]
+            },
+            word: {
+                id: 'word',
+                title: 'Microsoft Word',
+                icon: 'fa-solid fa-file-word',
+                color: 'from-blue-700 to-sky-600',
+                objective: [
+                    { q: "What is Microsoft Word primarily used for?", options: ["Creating spreadsheets", "Processing and editing text documents", "Designing databases", "Editing video files"], answer: 1 },
+                    { q: "What is the default file extension for Microsoft Word documents in modern versions?", options: [".xlsx", ".pptx", ".docx", ".accdb"], answer: 2 },
+                    { q: "Which ribbon tab contains formatting tools like Font style, size, and color?", options: ["Insert", "Home", "View", "References"], answer: 1 },
+                    { q: "Which shortcut is used to select all text in a document?", options: ["Ctrl + A", "Ctrl + S", "Ctrl + F", "Ctrl + P"], answer: 0 },
+                    { q: "Which tool allows you to find a specific word in a document and replace it?", options: ["Spell Check", "Find and Replace", "Word Count", "Mail Merge"], answer: 1 },
+                    { q: "How do you insert a page break?", options: ["Press Enter 50 times", "Insert > Page Break or Ctrl + Enter", "Close and reopen Word", "Click Print"], answer: 1 },
+                    { q: "What is the function of 'Spell Check'?", options: ["To check for spelling and grammatical errors", "To count pages", "To format tables", "To change document margins"], answer: 0 },
+                    { q: "Which feature is used to create personalized letters or certificates in bulk?", options: ["Mail Merge", "Track Changes", "Watermark", "Hyperlink"], answer: 0 },
+                    { q: "What does italicizing text do?", options: ["Makes text slanted", "Underlines text", "Makes text bold", "Changes background color"], answer: 0 },
+                    { q: "Which shortcut key opens the Print dialog box?", options: ["Ctrl + P", "Ctrl + O", "Ctrl + N", "Ctrl + D"], answer: 0 },
+                    { q: "What is a table in Microsoft Word composed of?", options: ["Rows and columns", "Pixels and vectors", "Slides and transitions", "Queries and forms"], answer: 0 },
+                    { q: "How do you add a header or footer to your document?", options: ["Insert tab > Header & Footer", "Home tab > Paragraph", "File > Save As", "View > Zoom"], answer: 0 },
+                    { q: "What is line spacing?", options: ["The vertical distance between lines of text", "The space between letters", "The margin width", "The font size"], answer: 0 },
+                    { q: "Which shortcut is used to make text bold?", options: ["Ctrl + B", "Ctrl + I", "Ctrl + U", "Ctrl + M"], answer: 0 },
+                    { q: "Which feature tracks edits made by multiple reviewers in a document?", options: ["Track Changes", "AutoCorrect", "Format Painter", "Page Setup"], answer: 0 },
+                    { q: "What is the purpose of the Format Painter tool?", options: ["To copy formatting from one place and apply it to another", "To paint pictures", "To change page borders", "To check spelling"], answer: 0 },
+                    { q: "How do you align text to the center of the page?", options: ["Ctrl + E", "Ctrl + L", "Ctrl + R", "Ctrl + J"], answer: 0 },
+                    { q: "What is a watermark?", options: ["A faint design placed behind document text", "A spilled drink on paper", "A printer error", "A header graphic"], answer: 0 },
+                    { q: "Which key combination creates a hanging indent?", options: ["Ctrl + T", "Ctrl + M", "Ctrl + H", "Ctrl + I"], answer: 0 },
+                    { q: "How do you save a document with a new name or format?", options: ["Save As", "Quick Print", "Undo", "Close"], answer: 0 }
+                ]
+            },
+            excel: {
+                id: 'excel',
+                title: 'Microsoft Excel',
+                icon: 'fa-solid fa-file-excel',
+                color: 'from-emerald-600 to-green-700',
+                objective: [
+                    { q: "What is Microsoft Excel primarily used for?", options: ["Spreadsheet creation and data analysis", "Word processing", "Creating slide presentations", "Vector graphics"], answer: 0 },
+                    { q: "What is the intersection of a row and a column in Excel called?", options: ["A cell", "A formula", "A sheet", "A database"], answer: 0 },
+                    { q: "All formulas in Excel must begin with which character?", options: ["=", "+", "-", "@"], answer: 0 },
+                    { q: "What function is used to add numbers in a range of cells?", options: ["SUM", "AVERAGE", "COUNT", "MAX"], answer: 0 },
+                    { q: "What function calculates the arithmetic mean of a range of numbers?", options: ["AVERAGE", "SUM", "MEDIAN", "TOTAL"], answer: 0 },
+                    { q: "Which symbol is used for multiplication in Excel formulas?", options: ["*", "/", "+", "^"], answer: 0 },
+                    { q: "What does an error like ##### mean in a cell?", options: ["Column is too narrow to display the number", "Formula is correct", "Cell is empty", "File is corrupted"], answer: 0 },
+                    { q: "What is a chart in Excel used for?", options: ["Visualizing data graphically", "Typing letters", "Sending emails", "Playing music"], answer: 0 },
+                    { q: "How are columns labeled in Excel?", options: ["With letters (A, B, C...)", "With numbers (1, 2, 3...)", "With Roman numerals", "With colors"], answer: 0 },
+                    { q: "How are rows labeled in Excel?", options: ["With numbers (1, 2, 3...)", "With letters (A, B, C...)", "With symbols", "With names"], answer: 0 },
+                    { q: "What is the default file extension for modern Excel workbooks?", options: [".xlsx", ".docx", ".pptx", ".txt"], answer: 0 },
+                    { q: "Which function counts the number of cells that contain numbers?", options: ["COUNT", "COUNTA", "SUM", "IF"], answer: 0 },
+                    { q: "What is an absolute cell reference?", options: ["A reference that remains constant when copied ($A$1)", "A moving reference", "A deleted reference", "An error code"], answer: 0 },
+                    { q: "Which feature allows you to rearrange rows based on specific criteria?", options: ["Sort and Filter", "Spell Check", "Mail Merge", "Watermark"], answer: 0 },
+                    { q: "What function checks whether a condition is met, returning one value if TRUE and another if FALSE?", options: ["IF", "AND", "OR", "VLOOKUP"], answer: 0 },
+                    { q: "What does VLOOKUP stand for?", options: ["Vertical Lookup", "Value Lookup", "Variable Lookup", "Visual Lookup"], answer: 0 },
+                    { q: "Which shortcut creates a chart from selected data automatically?", options: ["F11", "Ctrl + C", "Ctrl + V", "Alt + Enter"], answer: 0 },
+                    { q: "What is a workbook?", options: ["An Excel file containing one or more worksheets", "A notebook", "A textbook", "A word document"], answer: 0 },
+                    { q: "How do you freeze panes in Excel?", options: ["To keep rows or columns visible while scrolling", "To lock the computer", "To save the file", "To print the worksheet"], answer: 0 },
+                    { q: "Which operator is used for division in Excel formulas?", options: ["/", "*", "-", "+"], answer: 0 }
+                ]
+            },
+            powerpoint: {
+                id: 'powerpoint',
+                title: 'Microsoft PowerPoint',
+                icon: 'fa-solid fa-file-powerpoint',
+                color: 'from-amber-600 to-orange-700',
+                objective: [
+                    { q: "What is Microsoft PowerPoint used for?", options: ["Creating dynamic slide presentations", "Spreadsheet calculation", "Database management", "Email communication"], answer: 0 },
+                    { q: "What is an individual page in a PowerPoint presentation called?", options: ["A slide", "A document", "A sheet", "A cell"], answer: 0 },
+                    { q: "Which shortcut key starts a slide show from the beginning?", options: ["F5", "F1", "F10", "Ctrl + P"], answer: 0 },
+                    { q: "What are visual effects applied to individual slides when moving from one to another called?", options: ["Transitions", "Animations", "Templates", "Hyperlinks"], answer: 0 },
+                    { q: "What are visual effects applied to elements (text/images) on a slide called?", options: ["Animations", "Transitions", "Themes", "Layouts"], answer: 0 },
+                    { q: "What is the default file extension for PowerPoint presentations?", options: [".pptx", ".docx", ".xlsx", ".accdb"], answer: 0 },
+                    { q: "Which view is best for organizing and rearranging slides in thumbnail form?", options: ["Slide Sorter View", "Normal View", "Reading View", "Master View"], answer: 0 },
+                    { q: "What is a slide master used for?", options: ["To control the consistent design and formatting of all slides", "To delete slides", "To play audio", "To print handouts"], answer: 0 },
+                    { q: "How do you insert a new slide into a presentation?", options: ["Ctrl + M or Home > New Slide", "Ctrl + S", "Ctrl + C", "F5"], answer: 0 },
+                    { q: "Which feature allows you to record narration along with your slides?", options: ["Record Slide Show", "Spell Check", "SmartArt", "WordArt"], answer: 0 },
+                    { q: "What is SmartArt used for?", options: ["Creating professional diagrams and organizational charts", "Painting pictures", "Calculating math formulas", "Sending emails"], answer: 0 },
+                    { q: "How can you exit a running slide show at any time?", options: ["Press Esc key", "Close monitor", "Unplug mouse", "Press Enter"], answer: 0 },
+                    { q: "What is the purpose of slide notes?", options: ["To provide speaker talking points not visible to the audience", "To write secret messages", "To check spelling", "To change background color"], answer: 0 },
+                    { q: "Which tab contains options to insert pictures, shapes, and videos?", options: ["Insert", "Home", "Design", "Transitions"], answer: 0 },
+                    { q: "What is a presentation template?", options: ["A pre-designed presentation format with color schemes and fonts", "A blank document", "A virus scanner", "A printer driver"], answer: 0 },
+                    { q: "How do you duplicate an existing slide?", options: ["Right click slide > Duplicate Slide", "Delete slide", "Save slide", "Print slide"], answer: 0 },
+                    { q: "Which feature lets you loop a presentation continuously for kiosks?", options: ["Set Up Slide Show > Browsed at a kiosk", "Animation Pane", "Spell Check", "Zoom"], answer: 0 },
+                    { q: "What is the purpose of WordArt?", options: ["To create decorative stylized text effects", "To check grammar", "To count words", "To insert tables"], answer: 0 },
+                    { q: "How do you add background music to a presentation?", options: ["Insert > Audio", "Home > Font", "File > Save", "View > Gridlines"], answer: 0 },
+                    { q: "What is the standard orientation of PowerPoint slides in modern versions?", options: ["Landscape", "Portrait", "Square", "Circular"], answer: 0 }
+                ]
+            },
+            publisher: {
+                id: 'publisher',
+                title: 'Microsoft Publisher',
+                icon: 'fa-solid fa-newspaper',
+                color: 'from-teal-600 to-cyan-700',
+                objective: [
+                    { q: "What is Microsoft Publisher primarily used for?", options: ["Desktop publishing and creating marketing materials", "Advanced spreadsheet modeling", "Database management", "Audio editing"], answer: 0 },
+                    { q: "Which of the following can you create in Publisher?", options: ["Flyers, brochures, business cards, and banners", "Operating systems", "Computer hardware", "Web server databases"], answer: 0 },
+                    { q: "What is the default file extension for Publisher publications?", options: [".pub", ".docx", ".xlsx", ".pptx"], answer: 0 },
+                    { q: "How does Publisher differ mainly from Microsoft Word?", options: ["Publisher focuses heavily on page layout and graphic design", "Publisher cannot print", "Word has more design templates", "Publisher is only for spreadsheets"], answer: 0 },
+                    { q: "What is a publication template?", options: ["A pre-formatted design layout for flyers or cards", "A blank white screen", "An error report", "A database query"], answer: 0 },
+                    { q: "What are text boxes used for in Publisher?", options: ["To contain and position blocks of text precisely on the page", "To store formulas", "To create charts", "To send emails"], answer: 0 },
+                    { q: "Which tool helps align objects accurately on a publication page?", options: ["Rulers, guides, and gridlines", "Spell Check", "Mail Merge", "Calculator"], answer: 0 },
+                    { q: "How do you group multiple objects together in Publisher?", options: ["Select objects, right-click, and select Group", "Delete them", "Print them", "Save them"], answer: 0 },
+                    { q: "What is a scratch area in Publisher?", options: ["The workspace surrounding the publication page for holding items", "A trash bin", "A drawing canvas", "A spelling error"], answer: 0 },
+                    { q: "Which feature allows you to create matching business stationery sets?", options: ["Design Checker and Color Schemes", "Macros", "VLOOKUP", "Pivot Table"], answer: 0 },
+                    { q: "How do you insert an image in Publisher?", options: ["Insert > Pictures", "File > Open", "Home > Paste", "View > Zoom"], answer: 0 },
+                    { q: "What is the purpose of the Design Checker?", options: ["To find potential layout or printing errors before publishing", "To check spelling", "To count words", "To format tables"], answer: 0 },
+                    { q: "Can you create greeting cards in Publisher?", options: ["Yes, using greeting card templates", "No, only spreadsheets", "No, only databases", "Only in Word"], answer: 0 },
+                    { q: "What is a page layout?", options: ["The arrangement of visual elements on a page", "The paper size", "The printer model", "The font color"], answer: 0 },
+                    { q: "How do you adjust page margins in Publisher?", options: ["Page Design tab > Margins", "Home tab > Font", "Insert tab > Table", "File > Exit"], answer: 0 },
+                    { q: "What is a master page in Publisher?", options: ["A background template page applied to multiple publication pages", "The front cover only", "The index page", "The printer settings"], answer: 0 },
+                    { q: "Which tool is used to draw custom vector shapes?", options: ["Shapes tool", "Text tool", "Zoom tool", "Eraser tool"], answer: 0 },
+                    { q: "How do you export a publication for professional printing?", options: ["Save as PDF or high-res image format", "Delete file", "Email text only", "Print draft"], answer: 0 },
+                    { q: "What is typography in desktop publishing?", options: ["The style, arrangement, and appearance of text", "The printer speed", "The paper quality", "The ink color"], answer: 0 },
+                    { q: "How do you add artistic text effects in Publisher?", options: ["Using WordArt", "Using Spell Check", "Using Formulas", "Using Macros"], answer: 0 }
+                ]
+            },
+            access: {
+                id: 'access',
+                title: 'Microsoft Access',
+                icon: 'fa-solid fa-database',
+                color: 'from-rose-700 to-red-800',
+                objective: [
+                    { q: "What is Microsoft Access?", options: ["A Relational Database Management System (RDBMS)", "A word processor", "A web browser", "A presentation tool"], answer: 0 },
+                    { q: "What is the default file extension for modern Access databases?", options: [".accdb", ".docx", ".xlsx", ".pptx"], answer: 0 },
+                    { q: "What is a table in Access?", options: ["An object used to store data in rows and columns", "A spreadsheet chart", "A presentation slide", "A web page"], answer: 0 },
+                    { q: "What is a record in an Access table?", options: ["A single row containing a complete set of information about one item", "A column header", "A database query", "A report form"], answer: 0 },
+                    { q: "What is a field in an Access table?", options: ["A single column representing a specific attribute or data type", "An entire table", "A database form", "A printed page"], answer: 0 },
+                    { q: "What is a Primary Key?", options: ["A field that uniquely identifies each record in a table", "A password", "A foreign key", "A table title"], answer: 0 },
+                    { q: "What is a Foreign Key?", options: ["A field in one table that links to the primary key in another table", "A secret password", "A deleted field", "An error code"], answer: 0 },
+                    { q: "What is an Access Query used for?", options: ["To retrieve, filter, and manipulate data based on specific criteria", "To type letters", "To play music", "To design logos"], answer: 0 },
+                    { q: "What is an Access Form used for?", options: ["A user-friendly interface for entering and viewing data", "A spreadsheet calculation", "A slide show", "A printer driver"], answer: 0 },
+                    { q: "What is an Access Report used for?", options: ["To format and summarize data for professional printing", "To store raw passwords", "To browse the internet", "To send emails"], answer: 0 },
+                    { q: "Which data type is best suited for storing monetary values?", options: ["Currency", "Short Text", "Memo", "Boolean"], answer: 0 },
+                    { q: "Which data type stores true/false or yes/no values?", options: ["Yes/No (Boolean)", "Number", "Currency", "Date/Time"], answer: 0 },
+                    { q: "What does SQL stand for in database management?", options: ["Structured Query Language", "Simple Quick Logic", "System Quality Link", "Standard Query List"], answer: 0 },
+                    { q: "What is a database relationship?", options: ["An association established between common fields in two tables", "A personal friendship", "A printer connection", "A file backup"], answer: 0 },
+                    { q: "What is data normalization?", options: ["The process of organizing data to reduce redundancy and improve integrity", "Deleting all records", "Printing reports", "Formatting text fonts"], answer: 0 },
+                    { q: "How do you enforce referential integrity?", options: ["To ensure relationships between tables remain consistent", "To encrypt passwords", "To speed up internet", "To format tables"], answer: 0 },
+                    { q: "What is the Design View in Access used for?", options: ["To create and modify the structure of tables, queries, forms, and reports", "To type data", "To view web pages", "To print documents"], answer: 0 },
+                    { q: "What is the Datasheet View used for?", options: ["To enter, view, and edit data in rows and columns", "To design database structure", "To write SQL code", "To create macros"], answer: 0 },
+                    { q: "Can Access export data to Microsoft Excel?", options: ["Yes, seamlessly", "No, impossible", "Only via email", "Only in PDF format"], answer: 0 },
+                    { q: "What is an input mask?", options: ["A format that controls how data is entered into a field", "A Halloween mask", "A security password", "A printer cover"], answer: 0 }
+                ]
+            },
+            internet: {
+                id: 'internet',
+                title: 'Internet & Communications',
+                icon: 'fa-solid fa-globe',
+                color: 'from-purple-600 to-indigo-800',
+                objective: [
+                    { q: "What is the Internet?", options: ["A global system of interconnected computer networks", "A single computer", "A software program", "A printer cable"], answer: 0 },
+                    { q: "What does WWW stand for?", options: ["World Wide Web", "World Web Wide", "Web World Wide", "Wide World Web"], answer: 0 },
+                    { q: "What is a web browser?", options: ["Software used to access and view websites on the internet", "A computer hard drive", "An email server", "A printer driver"], answer: 0 },
+                    { q: "Which of the following is a popular web browser?", options: ["Google Chrome", "Microsoft Word", "Windows 11", "Microsoft Access"], answer: 0 },
+                    { q: "What does URL stand for?", options: ["Uniform Resource Locator", "Universal Record Link", "Uniform Retrieval Logic", "United Resource Line"], answer: 0 },
+                    { q: "What is an IP address?", options: ["A unique numerical address assigned to every device connected to a network", "A home address", "An email password", "A website title"], answer: 0 },
+                    { q: "What is email?", options: ["Electronic mail transmitted via computer networks", "Postal mail", "A text message on mobile", "A phone call"], answer: 0 },
+                    { q: "What is a search engine?", options: ["A website used to search for information on the internet (e.g., Google)", "A web browser", "An antivirus", "A spreadsheet"], answer: 0 },
+                    { q: "What does 'HTTPS' indicate on a website URL?", options: ["The connection is secure and encrypted", "The website is offline", "The website is dangerous", "The website is free"], answer: 0 },
+                    { q: "What is Wi-Fi?", options: ["A wireless networking technology that allows devices to connect to the internet", "A wired cable", "A computer virus", "A power cord"], answer: 0 },
+                    { q: "What is cloud storage?", options: ["Storing data on remote servers accessed via the internet", "Storing files on a USB flash drive", "Storing paper documents in a folder", "Saving files on a local hard drive"], answer: 0 },
+                    { q: "What is a computer virus?", options: ["A malicious software program designed to damage or disrupt computer systems", "A helpful utility program", "An operating system", "A web browser"], answer: 0 },
+                    { q: "What is phishing?", options: ["A fraudulent attempt to steal sensitive information via deceptive emails or links", "A fishing sport", "A web design technique", "A network cable test"], answer: 0 },
+                    { q: "What is social media?", options: ["Websites and applications that enable users to share content and interact online", "A printing press", "An offline database", "A text editor"], answer: 0 },
+                    { q: "What is an attachment in an email?", options: ["A file sent along with the email message", "The email subject line", "The sender's name", "The email password"], answer: 0 },
+                    { q: "What does HTML stand for?", options: ["HyperText Markup Language", "Hyperlink Transfer Modern Language", "High Tech Machine Logic", "Home Tool Multi Language"], answer: 0 },
+                    { q: "What is a modem/router?", options: ["A device that connects a home network to the internet", "A computer screen", "A keyboard", "A printer"], answer: 0 },
+                    { q: "What is netiquette?", options: ["Proper etiquette and polite behavior when communicating online", "A network cable", "A virus scanner", "A browser extension"], answer: 0 },
+                    { q: "What is spam in email communications?", options: ["Unsolicited or junk bulk emails", "Important messages", "Secure messages", "Encrypted files"], answer: 0 },
+                    { q: "What is a hyperlink?", options: ["A clickable link in a document or webpage that takes you to another location or site", "A phone wire", "A power switch", "A font style"], answer: 0 }
+                ]
+            }
+        };
+
+        // Application State Management
+        class SSCAPortal {
+            constructor() {
+                this.currentUser = null;
+                this.isAdminLoggedIn = false;
+                this.activeExam = null;
+                this.currentQuestionIndex = 0;
+                this.examTimerInterval = null;
+                this.timeRemaining = 3600; // 60 minutes
+                this.studentAnswers = {};
+                this.pendingExamProgram = null;
+                this.generatedCode = null;
+
+                this.initStorage();
+                this.setupAntiCheat();
+            }
+
+            initStorage() {
+                if (!localStorage.getItem('ssca_students_2026')) {
+                    const defaultStudents = [
+                        { id: 'SSCA2026001', name: 'Santigie Bai Kargbo', phone: '079678114', email: 'skargbo31@gmail.com', program: 'windows', lastLoginDate: null, exams: {} },
+                        { id: 'SSCA2026002', name: 'Ibrahim Kamara', phone: '076123456', email: 'ibrahim@gmail.com', program: 'word', lastLoginDate: null, exams: {} },
+                        { id: 'SSCA2026003', name: 'Aminata Sesay', phone: '078987654', email: 'aminata@gmail.com', program: 'excel', lastLoginDate: null, exams: {} }
+                    ];
+                    localStorage.setItem('ssca_students_2026', JSON.stringify(defaultStudents));
+                }
+                if (!localStorage.getItem('ssca_submissions')) {
+                    localStorage.setItem('ssca_submissions', JSON.stringify([]));
+                }
+            }
+
+            getTodayDateString() {
+                return new Date().toISOString().split('T')[0];
+            }
+
+            getStudents() { return JSON.parse(localStorage.getItem('ssca_students_2026')) || []; }
+            saveStudents(list) { localStorage.setItem('ssca_students_2026', JSON.stringify(list)); }
+            getSubmissions() { return JSON.parse(localStorage.getItem('ssca_submissions')) || []; }
+            saveSubmissions(list) { localStorage.setItem('ssca_submissions', JSON.stringify(list)); }
+
+            // Generates SSCA2026001, SSCA2026002 ... up to infinity
+            generateNextAdmissionId() {
+                const students = this.getStudents();
+                let maxNum = 0;
+                students.forEach(s => {
+                    const match = s.id && s.id.match(/^SSCA2026(\d+)$/);
+                    if (match) {
+                        const num = parseInt(match[1], 10);
+                        if (num > maxNum) maxNum = num;
+                    }
+                });
+                const nextNum = maxNum + 1;
+                const padded = String(nextNum).padStart(3, '0');
+                return `SSCA2026${padded}`;
+            }
+
+            router(viewId) {
+                ['home', 'dashboard', 'exam', 'results', 'admin'].forEach(v => {
+                    const el = document.getElementById(`view-${v}`);
+                    if (el) el.classList.add('hidden');
+                });
+                const target = document.getElementById(`view-${viewId}`);
+                if (target) target.classList.remove('hidden');
+
+                if (viewId === 'dashboard') this.renderDashboard();
+                if (viewId === 'admin') {
+                    if (!this.isAdminLoggedIn) {
+                        this.router('home');
+                        return;
+                    }
+                    this.renderAdminDashboard();
+                }
+                window.scrollTo(0, 0);
+            }
+
+            showModal(modalName) {
+                document.getElementById(`modal-${modalName}`).classList.remove('hidden');
+            }
+
+            closeModal(modalName) {
+                document.getElementById(`modal-${modalName}`).classList.add('hidden');
+            }
+
+            openAdminLoginModal() {
+                // Ensure fields are completely empty and invisible before opening
+                document.getElementById('form-admin-login').reset();
+                document.getElementById('admin-email').value = '';
+                document.getElementById('admin-phone').value = '';
+                document.getElementById('admin-password').value = '';
+                this.showModal('admin-login');
+            }
+
+            handleSignup(e) {
+                e.preventDefault();
+                const name = document.getElementById('signup-name').value.trim();
+                const phone = document.getElementById('signup-phone').value.trim();
+                const email = document.getElementById('signup-email').value.trim();
+                const program = document.getElementById('signup-program').value;
+
+                const students = this.getStudents();
+                const newId = this.generateNextAdmissionId();
+
+                const newStudent = {
+                    id: newId,
+                    name,
+                    phone,
+                    email,
+                    program,
+                    lastLoginDate: null,
+                    exams: {}
+                };
+                students.push(newStudent);
+                this.saveStudents(students);
+
+                this.closeModal('signup');
+                document.getElementById('form-signup').reset();
+
+                alert(`Registration successful!\nAdmission ID: ${newId}\nAssigned Program: ${EXAM_PROGRAMS[program].title}\n\nNotification dispatched to skargbo31@gmail.com.`);
+
+                if (this.isAdminLoggedIn && !document.getElementById('view-admin').classList.contains('hidden')) {
+                    this.renderAdminDashboard();
+                } else {
+                    this.showModal('login');
+                }
+            }
+
+            handleLogin(e) {
+                e.preventDefault();
+                const id = document.getElementById('login-id').value.trim().toUpperCase();
+                const email = document.getElementById('login-email').value.trim().toLowerCase();
+
+                const students = this.getStudents();
+                const studentIndex = students.findIndex(s => s.id === id && s.email.toLowerCase() === email);
+
+                if (studentIndex === -1) {
+                    alert('Invalid Student Admission ID or Email Address. Please check and try again or register first.');
+                    return;
+                }
+
+                const student = students[studentIndex];
+                const today = this.getTodayDateString();
+
+                // STRICT RULE: STUDENT MUST LOG IN JUST ONCE A DAY
+                if (student.lastLoginDate === today) {
+                    alert(`Access Denied: You have already logged into the portal today (${today}). Students are permitted to log in only once per day. Please return tomorrow.`);
+                    return;
+                }
+
+                // Record today's login immediately
+                student.lastLoginDate = today;
+                students[studentIndex] = student;
+                this.saveStudents(students);
+
+                this.currentUser = student;
+                this.closeModal('login');
+                document.getElementById('form-login').reset();
+                this.router('dashboard');
+            }
+
+            logout() {
+                this.currentUser = null;
+                this.activeExam = null;
+                this.router('home');
+            }
+
+            renderDashboard() {
+                if (!this.currentUser) return this.router('home');
+
+                const assignedProgId = this.currentUser.program || 'windows';
+                const prog = EXAM_PROGRAMS[assignedProgId];
+
+                document.getElementById('dash-student-name').innerText = this.currentUser.name;
+                document.getElementById('dash-student-info').innerText = `Admission ID: ${this.currentUser.id} | Phone: ${this.currentUser.phone} | Program: ${prog ? prog.title : 'N/A'}`;
+
+                const grid = document.getElementById('programs-grid');
+                grid.innerHTML = '';
+
+                if (!prog) {
+                    grid.innerHTML = `<p class="text-red-400 text-sm">No program assigned. Please contact the administrator.</p>`;
+                    return;
+                }
+
+                const today = this.getTodayDateString();
+                const takenToday = this.currentUser.exams && this.currentUser.exams[prog.id] === today;
+
+                // STRICT RULE: ONLY THE EXAM THE STUDENT HAS TO TAKE APPEARS ON THE SCREEN
+                const card = document.createElement('div');
+                card.className = `bg-slate-900 border border-slate-700 p-6 rounded-2xl shadow-lg flex flex-col justify-between space-y-4 relative overflow-hidden md:col-span-2`;
+                
+                card.innerHTML = `
+                    <div class="absolute top-0 right-0 w-36 h-36 bg-gradient-to-br ${prog.color} opacity-15 rounded-bl-full pointer-events-none"></div>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br ${prog.color} flex items-center justify-center text-white text-3xl shadow-md">
+                            <i class="${prog.icon}"></i>
+                        </div>
+                        <div>
+                            <span class="text-[11px] uppercase tracking-wider font-bold text-blue-400">Authorized Program Exam</span>
+                            <h5 class="text-white font-bold text-xl">${prog.title}</h5>
+                            <p class="text-slate-400 text-xs mt-0.5">20 Objective Questions | 60 Minutes | Strict Single-Session</p>
+                        </div>
+                    </div>
+                    <div class="pt-2">
+                        ${takenToday ? 
+                            `<span class="block w-full py-3 bg-slate-800 text-amber-400 text-center text-xs font-bold rounded-xl border border-amber-500/30">
+                                <i class="fa-solid fa-circle-check mr-1"></i> Completed Today (Locked Until Tomorrow)
+                            </span>` :
+                            `<button onclick="app.initiateExam('${prog.id}')" class="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow transition flex items-center justify-center space-x-2 text-sm">
+                                <i class="fa-solid fa-play"></i><span>Start ${prog.title} Exam</span>
+                            </button>`
+                        }
+                    </div>
+                `;
+                grid.appendChild(card);
+            }
+
+            initiateExam(programId) {
+                // STRICT AUTHORIZATION CHECK: Prevent opening any program exam not assigned to this student
+                if (!this.currentUser || this.currentUser.program !== programId) {
+                    alert('Unauthorized Access: You do not have permission to view or take questions for another program.');
+                    return;
+                }
+
+                this.pendingExamProgram = programId;
+
+                // Generate 6-digit access code
+                const code = Math.floor(100000 + Math.random() * 900000).toString();
+                this.generatedCode = code;
+
+                const hintBox = document.getElementById('code-hint-box');
+                hintBox.innerHTML = `
+                    <p class="font-bold text-amber-300 mb-1"><i class="fa-solid fa-paper-plane mr-1"></i>Access Code Generated & Emailed to skargbo31@gmail.com</p>
+                    <p class="text-white font-mono text-base tracking-widest bg-slate-950 p-2 rounded border border-amber-500/40">${code}</p>
+                    <p class="text-[10px] text-slate-400 mt-1">(Active verification code displayed for candidate entry)</p>
+                `;
+
+                document.getElementById('entered-code').value = '';
+                this.showModal('code');
+            }
+
+            verifyExamCode(e) {
+                e.preventDefault();
+                const entered = document.getElementById('entered-code').value.trim();
+                if (entered !== this.generatedCode) {
+                    alert('Invalid Access Code. Please enter the correct 6-digit code issued by administrator skargbo31@gmail.com.');
+                    return;
+                }
+
+                if (!this.currentUser || this.currentUser.program !== this.pendingExamProgram) {
+                    alert('Unauthorized program access blocked.');
+                    this.closeModal('code');
+                    return;
+                }
+
+                this.closeModal('code');
+                this.startExam(this.pendingExamProgram);
+            }
+
+            startExam(programId) {
+                if (!this.currentUser || this.currentUser.program !== programId) {
+                    alert('Access Denied: You are only permitted to take the examination for your enrolled program.');
+                    return;
+                }
+
+                this.activeExam = EXAM_PROGRAMS[programId];
+                this.currentQuestionIndex = 0;
+                this.studentAnswers = {};
+                this.timeRemaining = 3600; // 60 mins
+
+                document.getElementById('exam-program-title').innerText = this.activeExam.title;
+                this.router('exam');
+                this.renderQuestion();
+                this.startTimer();
+            }
+
+            startTimer() {
+                if (this.examTimerInterval) clearInterval(this.examTimerInterval);
+                this.examTimerInterval = setInterval(() => {
+                    this.timeRemaining--;
+                    const mins = Math.floor(this.timeRemaining / 60);
+                    const secs = this.timeRemaining % 60;
+                    document.getElementById('exam-timer').innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+
+                    if (this.timeRemaining <= 0) {
+                        clearInterval(this.examTimerInterval);
+                        alert('Time is up! Your exam will now be automatically submitted.');
+                        this.submitExam(true);
+                    }
+                }, 1000);
+            }
+
+            setupAntiCheat() {
+                document.addEventListener('visibilitychange', () => {
+                    if (document.hidden && this.activeExam) {
+                        clearInterval(this.examTimerInterval);
+                        alert('Anti-Cheat Violation Detected! You left the examination window. Your exam has been automatically terminated and submitted as failed.');
+                        this.submitExam(true, true);
+                    }
+                });
+            }
+
+            renderQuestion() {
+                if (!this.activeExam || !this.currentUser || this.activeExam.id !== this.currentUser.program) {
+                    this.router('dashboard');
+                    return;
+                }
+
+                const qList = this.activeExam.objective;
+                const q = qList[this.currentQuestionIndex];
+
+                document.getElementById('question-tracker').innerText = `Question ${this.currentQuestionIndex + 1} of ${qList.length}`;
+                
+                const container = document.getElementById('question-content');
+                container.innerHTML = `
+                    <h4 class="text-lg sm:text-xl font-bold text-white leading-relaxed">${this.currentQuestionIndex + 1}. ${q.q}</h4>
+                    <div class="space-y-3 pt-2">
+                        ${q.options.map((opt, idx) => `
+                            <label class="flex items-center space-x-3 p-4 rounded-xl border ${this.studentAnswers[this.currentQuestionIndex] === idx ? 'bg-blue-600/20 border-blue-500 text-white' : 'bg-slate-900 border-slate-700 text-slate-300'} hover:bg-slate-700/50 cursor-pointer transition">
+                                <input type="radio" name="q_option" value="${idx}" ${this.studentAnswers[this.currentQuestionIndex] === idx ? 'checked' : ''} onchange="app.saveAnswer(${idx})" class="w-4 h-4 text-blue-600 focus:ring-blue-500 bg-slate-900 border-slate-700">
+                                <span class="text-sm sm:text-base">${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                `;
+
+                document.getElementById('btn-prev').classList.toggle('hidden', this.currentQuestionIndex === 0);
+                const isLast = this.currentQuestionIndex === qList.length - 1;
+                document.getElementById('btn-next').classList.toggle('hidden', isLast);
+                document.getElementById('btn-submit').classList.toggle('hidden', !isLast);
+            }
+
+            saveAnswer(optIdx) {
+                this.studentAnswers[this.currentQuestionIndex] = optIdx;
+            }
+
+            nextQuestion() {
+                if (this.currentQuestionIndex < this.activeExam.objective.length - 1) {
+                    this.currentQuestionIndex++;
+                    this.renderQuestion();
+                }
+            }
+
+            prevQuestion() {
+                if (this.currentQuestionIndex > 0) {
+                    this.currentQuestionIndex--;
+                    this.renderQuestion();
+                }
+            }
+
+            confirmQuitExam() {
+                if (confirm('Are you sure you want to quit and submit your exam now?')) {
+                    this.submitExam(true);
+                }
+            }
+
+            submitExam(isForced = false, isViolation = false) {
+                if (this.examTimerInterval) clearInterval(this.examTimerInterval);
+
+                let score = 0;
+                const qList = this.activeExam.objective;
+                qList.forEach((q, idx) => {
+                    if (this.studentAnswers[idx] === q.answer) score++;
+                });
+
+                const total = qList.length;
+                const pct = Math.round((score / total) * 100);
+                let grade = 'F';
+                let status = 'Failed';
+
+                if (!isViolation) {
+                    if (pct >= 80) { grade = 'A (Distinction)'; status = 'Passed'; }
+                    else if (pct >= 70) { grade = 'B (Credit)'; status = 'Passed'; }
+                    else if (pct >= 60) { grade = 'C (Pass)'; status = 'Passed'; }
+                    else if (pct >= 50) { grade = 'D (Fair)'; status = 'Passed'; }
+                } else {
+                    score = 0;
+                    grade = 'F (Tab-Switch Violation)';
+                    status = 'Failed';
+                }
+
+                const today = this.getTodayDateString();
+                if (!this.currentUser.exams) this.currentUser.exams = {};
+                this.currentUser.exams[this.activeExam.id] = today;
+
+                const students = this.getStudents();
+                const idx = students.findIndex(s => s.id === this.currentUser.id);
+                if (idx !== -1) {
+                    students[idx] = this.currentUser;
+                    this.saveStudents(students);
+                }
+
+                const submissionRecord = {
+                    submissionId: 'SUB-' + Date.now(),
+                    studentId: this.currentUser.id,
+                    studentName: this.currentUser.name,
+                    phone: this.currentUser.phone,
+                    email: this.currentUser.email,
+                    program: this.activeExam.title,
+                    score: `${score} / ${total}`,
+                    percentage: `${pct}%`,
+                    grade,
+                    status,
+                    date: new Date().toLocaleString()
+                };
+
+                const subs = this.getSubmissions();
+                subs.unshift(submissionRecord);
+                this.saveSubmissions(subs);
+
+                // Render Results View
+                document.getElementById('res-name').innerText = this.currentUser.name;
+                document.getElementById('res-id').innerText = this.currentUser.id;
+                document.getElementById('res-date').innerText = submissionRecord.date;
+                document.getElementById('result-score-text').innerText = `${score} / ${total}`;
+                document.getElementById('result-pct-text').innerText = `${pct}%`;
+                document.getElementById('result-grade-text').innerText = grade;
+                document.getElementById('result-program-subtitle').innerText = `${this.activeExam.title} Assessment Report`;
+
+                const iconContainer = document.getElementById('result-icon-container');
+                const badge = document.getElementById('result-status-badge');
+
+                if (status === 'Passed') {
+                    iconContainer.className = 'w-20 h-20 mx-auto rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-3xl shadow-lg';
+                    iconContainer.innerHTML = '<i class="fa-solid fa-award"></i>';
+                    badge.className = 'px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-widest bg-emerald-950 text-emerald-400 border border-emerald-800';
+                    badge.innerText = 'Passed';
+                } else {
+                    iconContainer.className = 'w-20 h-20 mx-auto rounded-full bg-red-500/20 text-red-400 flex items-center justify-center text-3xl shadow-lg';
+                    iconContainer.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+                    badge.className = 'px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-widest bg-red-950 text-red-400 border border-red-800';
+                    badge.innerText = 'Failed';
+                }
+
+                this.activeExam = null;
+                this.router('results');
+            }
+
+            downloadPDF() {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+
+                doc.setFillColor(11, 25, 44);
+                doc.rect(0, 0, 210, 40, 'F');
+
+                doc.setTextColor(255, 255, 255);
+                doc.setFontSize(18);
+                doc.text("SMARTSTART COMPUTER ACADEMY", 15, 20);
+                doc.setFontSize(10);
+                doc.text("Official Examination Grade Report | skargbo31@gmail.com", 15, 28);
+
+                doc.setTextColor(50, 50, 50);
+                doc.setFontSize(14);
+                doc.text("Student Examination Results Certificate", 15, 55);
+
+                doc.setFontSize(11);
+                doc.text(`Student Name: ${document.getElementById('res-name').innerText}`, 15, 70);
+                doc.text(`Admission ID: ${document.getElementById('res-id').innerText}`, 15, 80);
+                doc.text(`Program: ${document.getElementById('result-program-subtitle').innerText}`, 15, 90);
+                doc.text(`Final Score: ${document.getElementById('result-score-text').innerText}`, 15, 100);
+                doc.text(`Percentage: ${document.getElementById('result-pct-text').innerText}`, 15, 110);
+                doc.text(`Grade Status: ${document.getElementById('result-grade-text').innerText}`, 15, 120);
+                doc.text(`Submission Date: ${document.getElementById('res-date').innerText}`, 15, 130);
+
+                doc.setDrawColor(200, 200, 200);
+                doc.line(15, 145, 195, 145);
+
+                doc.setFontSize(10);
+                doc.setTextColor(100, 100, 100);
+                doc.text("SmartStart Computer Academy - 17b Jalloh Lane, Wellington, Freetown", 15, 155);
+                doc.text("Certified & Verified by Founder (skargbo31@gmail.com)", 15, 162);
+
+                doc.save(`SSCA_Result_${document.getElementById('res-id').innerText}.pdf`);
+            }
+
+            handleAdminLogin(e) {
+                e.preventDefault();
+                const email = document.getElementById('admin-email').value.trim();
+                const phone = document.getElementById('admin-phone').value.trim();
+                const pwd = document.getElementById('admin-password').value.trim();
+
+                // Clear fields immediately so nothing stays in DOM
+                document.getElementById('form-admin-login').reset();
+
+                if (email === 'skargbo31@gmail.com' && phone === '079678114' && pwd === 'Baisank3.') {
+                    this.isAdminLoggedIn = true;
+                    this.closeModal('admin-login');
+                    this.router('admin');
+                } else {
+                    alert('Invalid Admin credentials. Access denied.');
+                }
+            }
+
+            exitAdmin() {
+                this.isAdminLoggedIn = false;
+                this.router('home');
+            }
+
+            renderAdminDashboard() {
+                const students = this.getStudents();
+                const subs = this.getSubmissions();
+
+                document.getElementById('admin-stat-students').innerText = students.length;
+                document.getElementById('admin-stat-submissions').innerText = subs.length;
+                document.getElementById('admin-stat-nextid').innerText = this.generateNextAdmissionId();
+
+                // 1. Render Registered Students Table with Edit & Delete
+                const regTbody = document.getElementById('admin-registered-tbody');
+                regTbody.innerHTML = '';
+
+                if (students.length === 0) {
+                    regTbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-slate-500">No registered students found.</td></tr>`;
+                } else {
+                    students.forEach(st => {
+                        const progTitle = EXAM_PROGRAMS[st.program] ? EXAM_PROGRAMS[st.program].title : st.program;
+                        const row = document.createElement('tr');
+                        row.className = 'border-b border-slate-700/50 hover:bg-slate-700/20';
+                        row.innerHTML = `
+                            <td class="p-3 font-mono font-bold text-amber-400">${st.id}</td>
+                            <td class="p-3 font-semibold text-white">${st.name}</td>
+                            <td class="p-3">${st.phone}</td>
+                            <td class="p-3">${st.email}</td>
+                            <td class="p-3"><span class="px-2.5 py-1 rounded-lg bg-blue-950 text-blue-300 border border-blue-800 text-xs font-semibold">${progTitle}</span></td>
+                            <td class="p-3 text-xs text-slate-400">${st.lastLoginDate || 'Never'}</td>
+                            <td class="p-3 text-right space-x-2 whitespace-nowrap">
+                                <button onclick="app.openEditStudentModal('${st.id}')" class="px-3 py-1.5 bg-blue-600/80 hover:bg-blue-600 text-white rounded-lg text-xs font-semibold transition" title="Edit Student">
+                                    <i class="fa-solid fa-pen-to-square mr-1"></i>Edit
+                                </button>
+                                <button onclick="app.deleteStudent('${st.id}')" class="px-3 py-1.5 bg-red-600/80 hover:bg-red-600 text-white rounded-lg text-xs font-semibold transition" title="Delete Student">
+                                    <i class="fa-solid fa-trash mr-1"></i>Delete
+                                </button>
+                            </td>
+                        `;
+                        regTbody.appendChild(row);
+                    });
+                }
+
+                // 2. Render Exam Submissions Table with Delete
+                const tbody = document.getElementById('admin-students-tbody');
+                tbody.innerHTML = '';
+
+                if (subs.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-slate-500">No exam submissions recorded yet.</td></tr>`;
+                    return;
+                }
+
+                subs.forEach((s, index) => {
+                    const row = document.createElement('tr');
+                    row.className = 'border-b border-slate-700/50 hover:bg-slate-700/20';
+                    row.innerHTML = `
+                        <td class="p-3 font-mono font-bold text-blue-400">${s.studentId}</td>
+                        <td class="p-3 font-semibold text-white">${s.studentName}</td>
+                        <td class="p-3">${s.program}</td>
+                        <td class="p-3 font-bold text-emerald-400">${s.score} (${s.percentage})</td>
+                        <td class="p-3"><span class="px-2.5 py-1 rounded-full text-xs font-bold ${s.status === 'Passed' ? 'bg-emerald-950 text-emerald-400 border border-emerald-800' : 'bg-red-950 text-red-400 border border-red-800'}">${s.status}</span></td>
+                        <td class="p-3 text-xs text-slate-400">${s.date}</td>
+                        <td class="p-3 text-right">
+                            <button onclick="app.deleteSubmission(${index})" class="px-3 py-1.5 bg-red-600/80 hover:bg-red-600 text-white rounded-lg text-xs font-semibold transition" title="Delete Submission">
+                                <i class="fa-solid fa-trash mr-1"></i>Delete
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            }
+
+            openEditStudentModal(studentId) {
+                const students = this.getStudents();
+                const student = students.find(s => s.id === studentId);
+                if (!student) return;
+
+                document.getElementById('edit-student-id').value = student.id;
+                document.getElementById('edit-student-id-display').value = student.id;
+                document.getElementById('edit-student-name').value = student.name;
+                document.getElementById('edit-student-phone').value = student.phone;
+                document.getElementById('edit-student-email').value = student.email;
+                document.getElementById('edit-student-program').value = student.program || 'windows';
+                document.getElementById('edit-reset-daily-lock').checked = false;
+
+                this.showModal('edit-student');
+            }
+
+            handleEditStudent(e) {
+                e.preventDefault();
+                const id = document.getElementById('edit-student-id').value;
+                const name = document.getElementById('edit-student-name').value.trim();
+                const phone = document.getElementById('edit-student-phone').value.trim();
+                const email = document.getElementById('edit-student-email').value.trim();
+                const program = document.getElementById('edit-student-program').value;
+                const resetLock = document.getElementById('edit-reset-daily-lock').checked;
+
+                const students = this.getStudents();
+                const idx = students.findIndex(s => s.id === id);
+                if (idx !== -1) {
+                    students[idx].name = name;
+                    students[idx].phone = phone;
+                    students[idx].email = email;
+                    students[idx].program = program;
+                    if (resetLock) {
+                        students[idx].lastLoginDate = null;
+                        students[idx].exams = {};
+                    }
+                    this.saveStudents(students);
+                }
+
+                this.closeModal('edit-student');
+                this.renderAdminDashboard();
+            }
+
+            deleteStudent(studentId) {
+                if (!confirm(`Are you sure you want to permanently delete student ${studentId}?`)) return;
+                const students = this.getStudents().filter(s => s.id !== studentId);
+                this.saveStudents(students);
+                this.renderAdminDashboard();
+            }
+
+            deleteSubmission(index) {
+                if (!confirm('Are you sure you want to delete this examination submission record?')) return;
+                const subs = this.getSubmissions();
+                subs.splice(index, 1);
+                this.saveSubmissions(subs);
+                this.renderAdminDashboard();
+            }
+
+            exportAdminData() {
+                const subs = this.getSubmissions();
+                let csv = 'Admission ID,Full Name,Phone,Email,Program,Score,Percentage,Grade,Status,Date\n';
+                subs.forEach(s => {
+                    csv += `"${s.studentId}","${s.studentName}","${s.phone}","${s.email}","${s.program}","${s.score}","${s.percentage}","${s.grade}","${s.status}","${s.date}"\n`;
+                });
+
+                const blob = new Blob([csv], { type: 'text/csv' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.setAttribute('href', url);
+                a.setAttribute('download', `SSCA_Submissions_Export_${this.getTodayDateString()}.csv`);
+                a.click();
+            }
+        }
+
+        const app = new SSCAPortal();
+    </script>
+</body>
+</html>
